@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Hotels Gujarat - Sayaji | Taj | Khirasara Palace</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-hover: #f3ca52;
+            --dark-bg: #0b0b0e;
+            --card-bg: #141419;
+            --card-border: rgba(212, 175, 55, 0.2);
+            --text-light: #ececec;
+            --text-muted: #aaaaaa;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: rgba(11, 11, 14, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        .book-nav-btn {
+            background: var(--gold);
+            color: #000 !important;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Hero Banner */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(11, 11, 14, 0.95)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+
+        /* Hotel Navigation Selector */
+        .hotel-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 20px;
+            background: #111116;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 70px;
+            z-index: 900;
+        }
+
+        .hotel-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 24px;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .hotel-btn:hover,
+        .hotel-btn.active {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Section Container */
+        .hotel-block {
+            padding: 80px 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hotel-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hotel-header h2 {
+            font-size: 38px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .hotel-header p {
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Sub tabs inside hotel */
+        .sub-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .sub-tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 30px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .sub-tab-btn.active,
+        .sub-tab-btn:hover {
+            background: var(--gold);
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* Content Display Grids */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .card-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            margin-bottom: 15px;
+        }
+
+        .price-tag {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .card-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .card-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Menu Styling */
+        .menu-list {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .cuisine-category {
+            margin-bottom: 30px;
+        }
+
+        .cuisine-category-title {
+            color: var(--gold);
+            font-size: 18px;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-title {
+            font-weight: 600;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .menu-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .menu-price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            padding: 90px 6%;
+            background: #0d0d10;
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            background: #0b0b0e;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+        }
+
+        .total-box {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 15px;
+            border-radius: 4px;
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .total-box span {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .submit-btn {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-hover);
+        }
+
+        /* Confirmation Modal */
+        .confirmation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .confirmation-card {
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .confirmation-card h3 {
+            color: var(--gold);
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-card p {
+            margin-bottom: 10px;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .close-modal-btn {
+            margin-top: 20px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 10px 25px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #070709;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="brand-logo">LUXURY GUJARAT HOTELS</div>
+        <nav>
+            <ul>
+                <li><a href="#hotels">Hotels</a></li>
+                <li><a href="#sayaji">Sayaji</a></li>
+                <li><a href="#taj">Taj Hotel</a></li>
+                <li><a href="#khirasara">Khirasara Palace</a></li>
+                <li><a href="#booking-section" class="book-nav-btn">Reserve Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Sayaji | Taj Hotel | Heritage Khirasara Palace</h1>
+            <p>Experience the finest luxury accommodations, banquet halls, and multi-cuisine dining across top premium
+                hotels in Gujarat.</p>
+            <a href="#booking-section" class="card-btn"
+                style="display:inline-block; width:auto; padding:12px 30px; background:var(--gold); color:#000;">Book
+                Your Experience</a>
+        </div>
+    </section>
+
+    <!-- Quick Hotel Selector Tabs -->
+    <div class="hotel-selector" id="hotels">
+        <button class="hotel-btn active" onclick="filterHotel('all')">All 3 Hotels</button>
+        <button class="hotel-btn" onclick="filterHotel('sayaji')">Sayaji Hotel</button>
+        <button class="hotel-btn" onclick="filterHotel('taj')">Taj Hotel</button>
+        <button class="hotel-btn" onclick="filterHotel('khirasara')">Heritage Khirasara Palace</button>
+    </div>
+
+    <!-- 1. SAYAJI HOTEL SECTION -->
+    <section id="sayaji" class="hotel-block hotel-card-item">
+        <div class="hotel-header">
+            <h2>Sayaji Hotel</h2>
+            <p>Renowned for modern luxury, world-class service, and premium multi-cuisine dining.</p>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" onclick="switchHotelSubTab('sayaji', 'rooms', this)">Rooms &
+                Suites</button>
+            <button class="sub-tab-btn" onclick="switchHotelSubTab('sayaji', 'halls', this)">Banquet Halls</button>
+            <button class="sub-tab-btn" onclick="switchHotelSubTab('sayaji', 'menu', this)">Multi-Cuisine Menu</button>
+        </div>
+
+        <!-- Sayaji Rooms -->
+        <div id="sayaji-rooms" class="sub-content">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Executive Deluxe Room</h3>
+                        <p>King Bed, High-speed Wi-Fi, Breakfast Included, Smart TV.</p>
+                        <div class="price-tag">₹4,500 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Sayaji Hotel', 'Executive Deluxe Room', 4500, 'room')">Book This
+                            Room</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Grand Club Suite</h3>
+                        <p>Club Lounge Access, Balcony View, Complimentary Dinner.</p>
+                        <div class="price-tag">₹7,200 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Sayaji Hotel', 'Grand Club Suite', 7200, 'room')">Book This
+                            Room</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Presidential Suite</h3>
+                        <p>Private Jacuzzi, Personal Butler Service, Ocean View.</p>
+                        <div class="price-tag">₹12,500 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Sayaji Hotel', 'Presidential Suite', 12500, 'room')">Book This
+                            Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sayaji Halls -->
+        <div id="sayaji-halls" class="sub-content" style="display:none;">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Grand Royal Ballroom</h3>
+                        <p>Capacity: 600 Guests | Best for Weddings & Reception.</p>
+                        <div class="price-tag">₹85,000 / Day</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Sayaji Hotel', 'Grand Royal Ballroom', 85000, 'hall')">Book
+                            Hall</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Corporate Summit Hall</h3>
+                        <p>Capacity: 150 Guests | Projector, Sound System & Catering.</p>
+                        <div class="price-tag">₹45,000 / Day</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Sayaji Hotel', 'Corporate Summit Hall', 45000, 'hall')">Book
+                            Hall</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sayaji Multi-Cuisine Menu -->
+        <div id="sayaji-menu" class="sub-content" style="display:none;">
+            <div class="menu-list">
+                <!-- Gujarati -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Gujarati Specials</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Kathiyawadi Thali</div>
+                            <div class="menu-desc">Sev Tameta, Ringan Bhartha, Bajra Roti, Butter Milk, Garlic Chutney
+                            </div>
+                        </div>
+                        <div class="menu-price">₹450</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Gujarati Dal & Steamed Basmati Rice</div>
+                            <div class="menu-desc">Sweet and tangy Gujarati lentils served with ghee rice</div>
+                        </div>
+                        <div class="menu-price">₹280</div>
+                    </div>
+                </div>
+
+                <!-- Punjabi -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Punjabi Delights</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Paneer Tikka Masala</div>
+                            <div class="menu-desc">Charcoal grilled cottage cheese cubes in rich tomato gravy</div>
+                        </div>
+                        <div class="menu-price">₹380</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Dal Makhani Sayaji Special</div>
+                            <div class="menu-desc">Slow-cooked black lentils with white butter & fresh cream</div>
+                        </div>
+                        <div class="menu-price">₹320</div>
+                    </div>
+                </div>
+
+                <!-- South Indian -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">South Indian Delicacies</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Masala Butter Dosa</div>
+                            <div class="menu-desc">Crispy crepe filled with potato masala, served with sambar & chutneys
+                            </div>
+                        </div>
+                        <div class="menu-price">₹220</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Medu Vada & Steamed Idli Combo</div>
+                            <div class="menu-desc">Fluffy rice cakes and lentil donuts served with piping hot sambar
+                            </div>
+                        </div>
+                        <div class="menu-price">₹190</div>
+                    </div>
+                </div>
+
+                <!-- Italian -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Italian Pasta & Pizza</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Penne Alfredo in White Sauce</div>
+                            <div class="menu-desc">Creamy Alfredo pasta with broccoli, mushrooms & parmesan</div>
+                        </div>
+                        <div class="menu-price">₹390</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Wood-Fired Margherita Pizza</div>
+                            <div class="menu-desc">Fresh mozzarella, basil leaves, and tomato sauce base</div>
+                        </div>
+                        <div class="menu-price">₹440</div>
+                    </div>
+                </div>
+
+                <!-- Chinese -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Chinese & Asian Fusion</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Hakka Noodles with Veg Manchurian</div>
+                            <div class="menu-desc">Stir-fried noodles paired with Manchurian balls in spicy gravy</div>
+                        </div>
+                        <div class="menu-price">₹350</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Crispy Chilli Paneer Dry</div>
+                            <div class="menu-desc">Tossed cottage cheese in soy sauce, bell peppers, and chilli paste
+                            </div>
+                        </div>
+                        <div class="menu-price">₹310</div>
+                    </div>
+                </div>
+
+                <!-- Indian Breads & Extras -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Breads & Extras (Roti, Naan, Kulcha, Puri)</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Butter Garlic Naan</div>
+                            <div class="menu-desc">Refined flour bread cooked in tandoor topped with garlic and butter
+                            </div>
+                        </div>
+                        <div class="menu-price">₹80</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Amritsari Paneer Kulcha</div>
+                            <div class="menu-desc">Stuffed bread with cottage cheese and Indian spices</div>
+                        </div>
+                        <div class="menu-price">₹120</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Butter Roti / Tandoori Roti</div>
+                            <div class="menu-desc">Whole wheat clay oven baked bread</div>
+                        </div>
+                        <div class="menu-price">₹40</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Puri Basket (4 Pcs)</div>
+                            <div class="menu-desc">Deep fried fluffy whole wheat bread</div>
+                        </div>
+                        <div class="menu-price">₹90</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TAJ HOTEL SECTION -->
+    <section id="taj" class="hotel-block hotel-card-item">
+        <div class="hotel-header">
+            <h2>Taj Hotel</h2>
+            <p>Experience grand royal hospitality, luxury suites, and iconic dining experiences.</p>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" onclick="switchHotelSubTab('taj', 'rooms', this)">Rooms & Suites</button>
+            <button class="sub-tab-btn" onclick="switchHotelSubTab('taj', 'halls', this)">Banquet Halls</button>
+            <button class="sub-tab-btn" onclick="switchHotelSubTab('taj', 'menu', this)">Multi-Cuisine Menu</button>
+        </div>
+
+        <!-- Taj Rooms -->
+        <div id="taj-rooms" class="sub-content">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Taj Luxury Garden Room</h3>
+                        <p>Garden facing balcony, Marble Bath, Complimentary Tea/Coffee.</p>
+                        <div class="price-tag">₹9,500 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Taj Hotel', 'Taj Luxury Garden Room', 9500, 'room')">Book This
+                            Room</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Taj Club Signature Suite</h3>
+                        <p>Butler service, Airport Transfer, Executive Lounge access.</p>
+                        <div class="price-tag">₹16,000 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Taj Hotel', 'Taj Club Signature Suite', 16000, 'room')">Book This
+                            Room</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Taj Grand Palace Suite</h3>
+                        <p>Master Bedroom, Private Spa Room, Sea View Lounge.</p>
+                        <div class="price-tag">₹28,000 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Taj Hotel', 'Taj Grand Palace Suite', 28000, 'room')">Book This
+                            Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taj Halls -->
+        <div id="taj-halls" class="sub-content" style="display:none;">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1545232979-fbf34fc366c4?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>The Crystal Imperial Ballroom</h3>
+                        <p>Capacity: 800 Guests | Grand Crystal Chandeliers & Royal Decor.</p>
+                        <div class="price-tag">₹1,50,000 / Day</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Taj Hotel', 'The Crystal Imperial Ballroom', 150000, 'hall')">Book
+                            Hall</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Taj Maharani Open Lawn</h3>
+                        <p>Capacity: 1200 Guests | Premium Outdoor Wedding Destination.</p>
+                        <div class="price-tag">₹2,00,000 / Day</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Taj Hotel', 'Taj Maharani Open Lawn', 200000, 'hall')">Book
+                            Lawn</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taj Multi-Cuisine Menu -->
+        <div id="taj-menu" class="sub-content" style="display:none;">
+            <div class="menu-list">
+                <!-- Gujarati -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Royal Gujarati Experience</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Royal Taj Gujarati Thali</div>
+                            <div class="menu-desc">Gourmet multi-course Gujarati platter with saffron sweets and
+                                appetizers</div>
+                        </div>
+                        <div class="menu-price">₹1,850</div>
+                    </div>
+                </div>
+
+                <!-- Punjabi -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Punjabi & North Indian Gourmet</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Subz Handi Biryani</div>
+                            <div class="menu-desc">Fragrant basmati rice dum cooked with vegetables & rose water</div>
+                        </div>
+                        <div class="menu-price">₹650</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Kaju Butter Masala</div>
+                            <div class="menu-desc">Roasted cashews cooked in rich creamy onion gravy</div>
+                        </div>
+                        <div class="menu-price">₹520</div>
+                    </div>
+                </div>
+
+                <!-- South Indian -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">South Indian Classics</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Mysore Masala Dosa</div>
+                            <div class="menu-desc">Red spicy chutney spread dosa served with Gunpowder & Ghee</div>
+                        </div>
+                        <div class="menu-price">₹320</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Malabar Parotta with Veg Kurma</div>
+                            <div class="menu-desc">Flaky layered parotta served with spicy coconut vegetable curry</div>
+                        </div>
+                        <div class="menu-price">₹380</div>
+                    </div>
+                </div>
+
+                <!-- Italian -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Authentic Italian Cuisine</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Truffle & Cheese Stuffed Mushroom Risotto</div>
+                            <div class="menu-desc">Italian Arborio rice with wild mushrooms and truffle oil</div>
+                        </div>
+                        <div class="menu-price">₹550</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Four Cheese (Quattro Formaggi) Pizza</div>
+                            <div class="menu-desc">Mozzarella, Gorgonzola, Parmesan, and Cheddar topped pizza</div>
+                        </div>
+                        <div class="menu-price">₹620</div>
+                    </div>
+                </div>
+
+                <!-- Chinese -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Chinese Signature Specialities</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Schezwan Veg Fried Rice & Dim Sums</div>
+                            <div class="menu-desc">Spicy wok-tossed rice served with steamed vegetable dim sums</div>
+                        </div>
+                        <div class="menu-price">₹480</div>
+                    </div>
+                </div>
+
+                <!-- Indian Breads & Extras -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Breads & Extras (Roti, Naan, Kulcha, Puri)</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Cheese & Chive Naan</div>
+                            <div class="menu-desc">Stuffed cheese naan brushed with herb butter</div>
+                        </div>
+                        <div class="menu-price">₹140</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Chur Chur Onion Kulcha</div>
+                            <div class="menu-desc">Crushed crispy spiced onion stuffed flatbread</div>
+                        </div>
+                        <div class="menu-price">₹130</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Missi Roti / Tandoori Roti</div>
+                            <div class="menu-desc">Gram flour and spiced wheat bread</div>
+                        </div>
+                        <div class="menu-price">₹60</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Bhatura / Puri (2 Pcs)</div>
+                            <div class="menu-desc">Fluffy puffed Indian deep fried bread</div>
+                        </div>
+                        <div class="menu-price">₹100</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HERITAGE KHIRASARA PALACE SECTION -->
+    <section id="khirasara" class="hotel-block hotel-card-item">
+        <div class="hotel-header">
+            <h2>Heritage Khirasara Palace</h2>
+            <p>Step back in history with royal palace heritage architecture and traditional dining.</p>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" onclick="switchHotelSubTab('khirasara', 'rooms', this)">Rooms &
+                Suites</button>
+            <button class="sub-tab-btn" onclick="switchHotelSubTab('khirasara', 'halls', this)">Banquet Halls</button>
+            <button class="sub-tab-btn" onclick="switchHotelSubTab('khirasara', 'menu', this)">Multi-Cuisine
+                Menu</button>
+        </div>
+
+        <!-- Khirasara Rooms -->
+        <div id="khirasara-rooms" class="sub-content">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Heritage Royal Room</h3>
+                        <p>Traditional Rajasthani Architecture, Fort View, King Size Bed.</p>
+                        <div class="price-tag">₹6,800 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Heritage Khirasara Palace', 'Heritage Royal Room', 6800, 'room')">Book
+                            This Room</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Maharani Suite</h3>
+                        <p>Jharokha Seating, Royal Furniture, Private Terrace View.</p>
+                        <div class="price-tag">₹11,000 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Heritage Khirasara Palace', 'Maharani Suite', 11000, 'room')">Book
+                            This Room</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Maharaja Crown Palace Suite</h3>
+                        <p>Ultra Royal Decor, Vintage Dining Table, Private Jacuzzi Bath.</p>
+                        <div class="price-tag">₹18,500 / Night</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Heritage Khirasara Palace', 'Maharaja Crown Palace Suite', 18500, 'room')">Book
+                            This Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khirasara Halls -->
+        <div id="khirasara-halls" class="sub-content" style="display:none;">
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Royal Sheesh Mahal Darbar Hall</h3>
+                        <p>Capacity: 400 Guests | Traditional Royal Court Atmosphere.</p>
+                        <div class="price-tag">₹95,000 / Day</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Heritage Khirasara Palace', 'Royal Sheesh Mahal Darbar Hall', 95000, 'hall')">Book
+                            Hall</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <h3>Khirasara Palace Courtyard</h3>
+                        <p>Capacity: 700 Guests | Fort Atmosphere & Heritage Evening Lights.</p>
+                        <div class="price-tag">₹1,20,000 / Day</div>
+                        <button class="card-btn"
+                            onclick="selectBooking('Heritage Khirasara Palace', 'Khirasara Palace Courtyard', 120000, 'hall')">Book
+                            Courtyard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khirasara Multi-Cuisine Menu -->
+        <div id="khirasara-menu" class="sub-content" style="display:none;">
+            <div class="menu-list">
+                <!-- Gujarati -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Heritage Gujarati Kathiyawadi</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Shahi Khirasara Kathiyawadi Thali</div>
+                            <div class="menu-desc">Unlimited Bajra Rotla, Ringan Bhartha, Sev Tameta, Undhiyu & Sweet
+                                Shrikhand</div>
+                        </div>
+                        <div class="menu-price">₹650</div>
+                    </div>
+                </div>
+
+                <!-- Punjabi -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Punjabi Rajwadi Curry</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Paneer Rajwadi</div>
+                            <div class="menu-desc">Cottage cheese cubes stuffed with dry fruits in rich saffron gravy
+                            </div>
+                        </div>
+                        <div class="menu-price">₹380</div>
+                    </div>
+                </div>
+
+                <!-- South Indian -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">South Indian Specials</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Cheese Rava Masala Dosa</div>
+                            <div class="menu-desc">Crispy semolina dosa loaded with cheese and spiced potato filling
+                            </div>
+                        </div>
+                        <div class="menu-price">₹260</div>
+                    </div>
+                </div>
+
+                <!-- Italian -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Italian Pasta & Gourmet</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Arrabbiata Red Sauce Pasta</div>
+                            <div class="menu-desc">Tangy tomato sauce pasta with garlic, chilli flakes, and parmesan
+                            </div>
+                        </div>
+                        <div class="menu-price">₹360</div>
+                    </div>
+                </div>
+
+                <!-- Chinese -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Chinese Starters</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Veg Spring Rolls & Manchurian</div>
+                            <div class="menu-desc">Crispy fried rolls filled with fresh veggies served with hot
+                                Manchurian</div>
+                        </div>
+                        <div class="menu-price">₹330</div>
+                    </div>
+                </div>
+
+                <!-- Indian Breads & Extras -->
+                <div class="cuisine-category">
+                    <div class="cuisine-category-title">Breads & Extras (Roti, Naan, Kulcha, Puri)</div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Desi Ghee Bajra Rotla</div>
+                            <div class="menu-desc">Traditional millet flatbread brushed with white butter / desi ghee
+                            </div>
+                        </div>
+                        <div class="menu-price">₹50</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Stuffed Masala Kulcha</div>
+                            <div class="menu-desc">Soft baked flatbread stuffed with spiced potatoes and onions</div>
+                        </div>
+                        <div class="menu-price">₹110</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Tandoori Butter Naan</div>
+                            <div class="menu-desc">Classic Indian butter bread baked in tandoor</div>
+                        </div>
+                        <div class="menu-price">₹75</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-title">Hot Puri Plate (4 Pcs)</div>
+                            <div class="menu-desc">Freshly deep fried wheat puris</div>
+                        </div>
+                        <div class="menu-price">₹80</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNIFIED BOOKING FORM SECTION -->
+    <section id="booking-section" class="booking-section">
+        <div class="booking-container">
+            <h2 style="text-align:center; color:var(--gold); font-size:32px; margin-bottom:10px;">Instant Online Booking
+            </h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom:30px;">Select your preferred hotel,
+                room, or banquet hall to receive instant confirmation.</p>
+
+            <form id="mainBookingForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+91 9876543210" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selectedHotel">Select Hotel</label>
+                        <select id="selectedHotel" required>
+                            <option value="">-- Choose Hotel --</option>
+                            <option value="Sayaji Hotel">Sayaji Hotel</option>
+                            <option value="Taj Hotel">Taj Hotel</option>
+                            <option value="Heritage Khirasara Palace">Heritage Khirasara Palace</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selectedOption">Selected Room / Hall</label>
+                        <input type="text" id="selectedOption" placeholder="Select from above or type here" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkInDate">Date / Check-In</label>
+                        <input type="date" id="checkInDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Days / Nights</label>
+                        <input type="number" id="duration" value="1" min="1" onchange="calculateTotal()" required>
+                    </div>
+                </div>
+
+                <div class="total-box">
+                    Estimated Total Price: <span id="displayTotal">₹0</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Confirmation Overlay Modal -->
+    <div id="confirmationOverlay" class="confirmation-overlay">
+        <div class="confirmation-card">
+            <h3>Booking Successful! 🎉</h3>
+            <p style="font-size:16px; font-weight:600; color:#fff;" id="modalGuestName">Dear Guest</p>
+            <p>Your reservation request has been received. Our team will contact you shortly.</p>
+            <hr style="border-color:var(--card-border); margin:15px 0;">
+            <p id="modalHotel">Hotel: -</p>
+            <p id="modalOption">Option: -</p>
+            <p id="modalTotal" style="color:var(--gold); font-weight:700; font-size:18px; margin-top:10px;">Total: ₹0
+            </p>
+            <button class="close-modal-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Luxury Hotels Gujarat. All Rights Reserved. Crafted for World-Class Hospitality.</p>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        let currentUnitPrice = 0;
+
+        // Filter between Hotels
+        function filterHotel(hotelId) {
+            const hotels = document.querySelectorAll('.hotel-card-item');
+            const btns = document.querySelectorAll('.hotel-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            hotels.forEach(hotel => {
+                if (hotelId === 'all' || hotel.id === hotelId) {
+                    hotel.style.display = 'block';
+                } else {
+                    hotel.style.display = 'none';
+                }
+            });
+        }
+
+        // Switch Tabs within a Hotel (Rooms, Halls, Menu)
+        function switchHotelSubTab(hotelPrefix, tabType, btn) {
+            const container = document.getElementById(hotelPrefix);
+            const subContents = container.querySelectorAll('.sub-content');
+            const subTabBtns = container.querySelectorAll('.sub-tab-btn');
+
+            subTabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            subContents.forEach(content => content.style.display = 'none');
+            document.getElementById(`${hotelPrefix}-${tabType}`).style.display = 'block';
+        }
+
+        // Auto Select Item for Booking
+        function selectBooking(hotelName, itemName, price, type) {
+            document.getElementById('selectedHotel').value = hotelName;
+            document.getElementById('selectedOption').value = itemName;
+            currentUnitPrice = price;
+            calculateTotal();
+
+            // Scroll to form smoothly
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Calculate Total Cost
+        function calculateTotal() {
+            const duration = parseInt(document.getElementById('duration').value) || 1;
+            const total = currentUnitPrice * duration;
+            document.getElementById('displayTotal').innerText = '₹' + total.toLocaleString('en-IN');
+        }
+
+        // Handle Form Submission & Show Modal
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value;
+            const hotel = document.getElementById('selectedHotel').value;
+            const option = document.getElementById('selectedOption').value;
+            const total = document.getElementById('displayTotal').innerText;
+
+            document.getElementById('modalGuestName').innerText = 'Dear ' + name;
+            document.getElementById('modalHotel').innerText = 'Hotel: ' + hotel;
+            document.getElementById('modalOption').innerText = 'Reserved: ' + option;
+            document.getElementById('modalTotal').innerText = 'Total Amount: ' + total;
+
+            document.getElementById('confirmationOverlay').style.display = 'flex';
+        }
+
+        // Close Modal and Reset
+        function closeModal() {
+            document.getElementById('confirmationOverlay').style.display = 'none';
+            document.getElementById('mainBookingForm').reset();
+            document.getElementById('displayTotal').innerText = '₹0';
+            currentUnitPrice = 0;
+        }
+    </script>
+</body>
+
+</html>
